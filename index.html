@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmLink - Farm-to-Market</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        /* Background setup */
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .bg-image {
+            background-image: url('https://images.pexels.com/photos/1595104/pexels-photo-1595104.jpeg?auto=compress&cs=tinysrgb&w=1920'); 
+            background-color: rgba(15, 23, 42, 0.6); 
+            background-blend-mode: overlay;
+            height: 100%;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-image 0.8s ease-in-out; 
+        }
+
+        /* Glassmorphism Card Effect */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.55);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 30px; 
+            padding: 3rem 2.5rem;
+            width: 100%;
+            max-width: 550px; 
+            color: #ffffff;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            max-height: 95vh;
+            overflow-y: auto; 
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Input Styling */
+        .form-control, .form-select {
+            background-color: rgba(255, 255, 255, 0.06); 
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 30px; 
+            padding: 0.8rem 1.5rem; 
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-select option {
+            background-color: #1e293b; 
+            color: white;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            background-color: rgba(255, 255, 255, 0.12);
+            border-color: #22c55e;
+            color: white;
+            box-shadow: 0 0 15px rgba(34, 197, 94, 0.2); 
+        }
+
+        .form-control::placeholder {
+            color: #cbd5e1;
+            opacity: 0.8;
+        }
+
+        /* Customizing the Password Input Group */
+        .custom-password-group {
+            background-color: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .custom-password-group:focus-within {
+            background-color: rgba(255, 255, 255, 0.12);
+            border-color: #22c55e;
+            box-shadow: 0 0 15px rgba(34, 197, 94, 0.2);
+        }
+        .custom-password-group .form-control {
+            border: none;
+            background: transparent;
+            box-shadow: none;
+        }
+        .custom-password-group .btn {
+            border: none;
+            background: transparent;
+            color: #cbd5e1;
+            padding-right: 1.5rem;
+        }
+        .custom-password-group .btn:hover {
+            color: white;
+        }
+
+        /* Role Selection Buttons */
+        .custom-btn-group {
+            display: flex;
+            gap: 15px; 
+            justify-content: center;
+        }
+
+        .btn-outline-success {
+            color: #a7f3d0;
+            border-color: rgba(34, 197, 94, 0.5);
+            border-radius: 30px !important; 
+            padding: 0.6rem 1.5rem;
+            flex: 1;
+            transition: all 0.3s ease;
+        }
+
+        .btn-check:checked + .btn-outline-success {
+            background-color: #198754;
+            border-color: #198754;
+            color: white;
+            box-shadow: 0 4px 15px rgba(25, 135, 84, 0.3); 
+        }
+
+        /* Rounded Buttons */
+        .btn-success {
+            border-radius: 30px;
+            padding: 0.8rem;
+            font-size: 1.05rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(25, 135, 84, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(25, 135, 84, 0.4);
+        }
+
+        .brand-text {
+            color: #22c55e;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-family: 'Playfair Display', serif; 
+        }
+        
+        .text-muted-custom {
+            color: #cbd5e1 !important;
+        }
+        
+        a {
+            color: #22c55e;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        a:hover {
+            color: #4ade80;
+        }
+        
+        /* Custom Scrollbars */
+        .glass-card::-webkit-scrollbar, .modal-body::-webkit-scrollbar {
+            width: 6px;
+        }
+        .glass-card::-webkit-scrollbar-thumb, .modal-body::-webkit-scrollbar-thumb {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+
+        /* Smooth Transitions */
+        .smooth-transition {
+            transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1), 
+                        opacity 0.4s ease-in-out, 
+                        margin 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            max-height: 250px; 
+            opacity: 1;
+            overflow: hidden;
+        }
+
+        .smooth-transition.hidden-state {
+            max-height: 0 !important;
+            opacity: 0 !important;
+            margin-bottom: 0 !important;
+            margin-top: 0 !important;
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
+            pointer-events: none; 
+        }
+
+        /* Modal Customization */
+        .modal-content.glass-modal {
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(15px);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+        }
+        .modal-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .modal-footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .btn-close-white {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-image" id="mainBackground">
+        <div class="glass-card">
+            
+            <div class="text-center mb-4">
+                <h2 class="brand-text mb-1">🌾 FarmLink</h2> 
+                <h4 class="mb-2" id="headerTitle" style="font-weight: 300;">Join Our Marketplace</h4>
+                <p class="text-muted-custom small" id="dynamicSubtext">Get the best prices for your harvest, directly.</p>
+                <div id="authErrorMessage" class="text-danger small fw-bold mt-2 d-none"></div>
+            </div>
+
+            <form id="registrationForm">
+                
+                <div class="mb-4">
+                    <label class="form-label text-muted-custom small mb-3 d-block text-center" style="text-transform: uppercase; letter-spacing: 1px; font-size: 0.75rem;">I am a</label>
+                    <div class="custom-btn-group w-100" role="group">
+                        <input type="radio" class="btn-check role-selector" name="userRole" id="roleFarmer" value="farmer" autocomplete="off" checked>
+                        <label class="btn btn-outline-success" for="roleFarmer">Farmer</label>
+                      
+                        <input type="radio" class="btn-check role-selector" name="userRole" id="roleBuyer" value="buyer" autocomplete="off">
+                        <label class="btn btn-outline-success" for="roleBuyer">Buyer / Business</label>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-3 smooth-transition signup-only">
+                    <div class="col-md-6">
+                        <input type="text" class="form-control" id="firstName" placeholder="First Name" required>
+                    </div>
+                    <div class="col-md-6">
+                        <input type="text" class="form-control" id="lastName" placeholder="Last Name" required>
+                    </div>
+                </div>
+
+                <div id="dynamicDetailsArea" class="smooth-transition signup-only">
+                    <div id="farmerFields" class="smooth-transition">
+                        <div class="mb-3">
+                            <input type="text" class="form-control farmer-input" id="farmAddress" placeholder="Village / Farm Location" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="number" class="form-control farmer-input" id="farmSize" placeholder="Farm Size (in Acres)" required>
+                        </div>
+                    </div>
+
+                    <div id="buyerFields" class="smooth-transition hidden-state">
+                        <div class="mb-3">
+                            <input type="text" class="form-control buyer-input" id="businessName" placeholder="Business / Restaurant Name">
+                        </div>
+                        <div class="mb-3">
+                            <select class="form-select buyer-input" id="businessType">
+                                <option value="" selected disabled>Select Business Type</option>
+                                <option value="restaurant">Restaurant / Cafe</option>
+                                <option value="grocery">Grocery Store</option>
+                                <option value="wholesale">Wholesale Distributor</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <input type="email" class="form-control" id="emailAddress" placeholder="Email Address" required>
+                </div>
+
+                <div class="input-group mb-3 custom-password-group">
+                    <input type="password" class="form-control" id="password" placeholder="Password (Min 6 chars)" minlength="6" required>
+                    <button class="btn" type="button" id="togglePasswordBtn">
+                        <i class="bi bi-eye-slash" id="toggleIcon"></i>
+                    </button>
+                </div>
+
+                <div class="form-check mb-4 mt-4 ps-4 smooth-transition signup-only">
+                    <input class="form-check-input mt-1" type="checkbox" value="" id="termsCheck" required style="margin-left: -1.5rem;">
+                    <label class="form-check-label small text-muted-custom" for="termsCheck">
+                        I have read and agree to the 
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Terms of Service and Privacy Policy</a>.
+                    </label>
+                </div>
+
+                <button type="submit" id="mainSubmitBtn" class="btn btn-success w-100 py-2 mb-4 fw-bold">
+                    <span id="btnText">Create Account</span>
+                    <span class="spinner-border spinner-border-sm d-none" id="btnSpinner" role="status" aria-hidden="true"></span>
+                </button>
+
+                <div class="text-center small" style="opacity: 0.9;">
+                    <span id="togglePrefixText">Already have an account?</span> 
+                    <a href="#" id="toggleModeLink" class="fw-bold">Log in here</a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <div class="modal fade" id="termsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-lg">
+            <div class="modal-content glass-modal">
+                <div class="modal-header">
+                    <h5 class="modal-title brand-text">Terms of Service & Privacy Policy</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-muted-custom" style="font-size: 0.9rem; line-height: 1.6;">
+                    <h6 class="text-white mb-2">1. Introduction</h6>
+                    <p>Welcome to FarmLink. By registering as either a Farmer or a Buyer, you agree to abide by the rules of this marketplace. Our goal is to facilitate direct, fair, and transparent trade.</p>
+
+                    <h6 class="text-white mt-4 mb-2">2. User Responsibilities</h6>
+                    <p><strong>Farmers:</strong> You agree to provide accurate information regarding the type, quantity, and quality of your harvest.</p>
+                    <p><strong>Buyers:</strong> You agree to negotiate in good faith and honor accepted price agreements.</p>
+
+                    <h6 class="text-white mt-4 mb-2">3. Transactions & Logistics</h6>
+                    <p>FarmLink acts solely as a technological facilitator. While we provide tools for price negotiation and logistics tracking, the final contract of sale is strictly between the Farmer and the Buyer.</p>
+
+                    <p class="mt-4 text-center small"><em>*Note: This is a prototype application built for demonstration purposes. No real monetary transactions will occur.</em></p>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Decline</button>
+                    <button type="button" class="btn btn-success rounded-pill px-4" id="acceptTermsBtn">I Accept the Terms</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script type="module">
+        // --- 1. FIREBASE IMPORTS & SETUP ---
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.10.0/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.10.0/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.10.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCl23YUgJxXGBX1DIjWeZyklGHCKxvvxww",
+            authDomain: "farmlink-4594a.firebaseapp.com",
+            projectId: "farmlink-4594a",
+            storageBucket: "farmlink-4594a.firebasestorage.app",
+            messagingSenderId: "795641533448",
+            appId: "1:795641533448:web:8ad257f77bdca814f76dbd"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // --- 2. UI VARIABLES ---
+        const imgFarmer = "url('https://images.pexels.com/photos/1595104/pexels-photo-1595104.jpeg?auto=compress&cs=tinysrgb&w=1920')";
+        const imgBuyer = "url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=2070&q=80')";
+
+        const bgContainer = document.getElementById('mainBackground');
+        const roleSelectors = document.querySelectorAll('.role-selector');
+        const farmerFields = document.getElementById('farmerFields');
+        const buyerFields = document.getElementById('buyerFields');
+        const dynamicSubtext = document.getElementById('dynamicSubtext');
+        const headerTitle = document.getElementById('headerTitle');
+        const mainSubmitBtn = document.getElementById('mainSubmitBtn');
+        const btnText = document.getElementById('btnText');
+        const btnSpinner = document.getElementById('btnSpinner');
+        const termsCheck = document.getElementById('termsCheck');
+        const acceptTermsBtn = document.getElementById('acceptTermsBtn');
+        const authErrorMessage = document.getElementById('authErrorMessage');
+        
+        const farmerInputs = document.querySelectorAll('.farmer-input');
+        const buyerInputs = document.querySelectorAll('.buyer-input');
+
+        let isLoginMode = false;
+
+        // --- 3. PASSWORD TOGGLE LOGIC ---
+        const passwordInput = document.getElementById('password');
+        const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+        const toggleIcon = document.getElementById('toggleIcon');
+
+        togglePasswordBtn.addEventListener('click', function() {
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('bi-eye-slash');
+                toggleIcon.classList.add('bi-eye');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('bi-eye');
+                toggleIcon.classList.add('bi-eye-slash');
+            }
+        });
+
+        // --- 4. TERMS MODAL LOGIC ---
+        acceptTermsBtn.addEventListener('click', function() {
+            termsCheck.checked = true;
+            const modalElement = document.getElementById('termsModal');
+            const modalInstance = bootstrap.Modal.getInstance(modalElement);
+            modalInstance.hide();
+        });
+
+        // --- 5. ROLE TOGGLE LOGIC ---
+        function updateRoleView() {
+            const selectedRole = document.querySelector('input[name="userRole"]:checked').value;
+            
+            if (selectedRole === 'buyer') {
+                bgContainer.style.backgroundImage = imgBuyer;
+                farmerFields.classList.add('hidden-state');
+                buyerFields.classList.remove('hidden-state');
+                
+                if(!isLoginMode) {
+                    dynamicSubtext.innerText = "Source the freshest produce directly from local farms.";
+                    farmerInputs.forEach(input => input.removeAttribute('required'));
+                    buyerInputs.forEach(input => input.setAttribute('required', 'true'));
+                }
+            } else {
+                bgContainer.style.backgroundImage = imgFarmer;
+                buyerFields.classList.add('hidden-state');
+                farmerFields.classList.remove('hidden-state');
+                
+                if(!isLoginMode) {
+                    dynamicSubtext.innerText = "Get the best prices for your harvest, directly.";
+                    buyerInputs.forEach(input => input.removeAttribute('required'));
+                    farmerInputs.forEach(input => input.setAttribute('required', 'true'));
+                }
+            }
+        }
+
+        roleSelectors.forEach(radio => {
+            radio.addEventListener('change', updateRoleView);
+        });
+
+        // --- 6. LOGIN / SIGNUP TOGGLE LOGIC ---
+        const toggleModeLink = document.getElementById('toggleModeLink');
+        const togglePrefixText = document.getElementById('togglePrefixText');
+        const signupOnlyElements = document.querySelectorAll('.signup-only');
+
+        toggleModeLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            isLoginMode = !isLoginMode;
+            authErrorMessage.classList.add('d-none'); // clear previous errors
+
+            if (isLoginMode) {
+                signupOnlyElements.forEach(el => el.classList.add('hidden-state'));
+                headerTitle.innerText = "Welcome Back";
+                dynamicSubtext.innerText = "Log in to access your dashboard.";
+                btnText.innerText = "Log In";
+                togglePrefixText.innerText = "Don't have an account?";
+                toggleModeLink.innerText = "Sign up here";
+
+                document.getElementById('firstName').removeAttribute('required');
+                document.getElementById('lastName').removeAttribute('required');
+                termsCheck.removeAttribute('required');
+                farmerInputs.forEach(input => input.removeAttribute('required'));
+                buyerInputs.forEach(input => input.removeAttribute('required'));
+
+            } else {
+                signupOnlyElements.forEach(el => el.classList.remove('hidden-state'));
+                headerTitle.innerText = "Join Our Marketplace";
+                btnText.innerText = "Create Account";
+                togglePrefixText.innerText = "Already have an account?";
+                toggleModeLink.innerText = "Log in here";
+
+                document.getElementById('firstName').setAttribute('required', 'true');
+                document.getElementById('lastName').setAttribute('required', 'true');
+                termsCheck.setAttribute('required', 'true');
+                
+                updateRoleView(); 
+            }
+        });
+
+        // --- 7. FIREBASE FORM SUBMISSION ---
+        document.getElementById('registrationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Clear errors & enter Loading State
+            authErrorMessage.classList.add('d-none');
+            mainSubmitBtn.disabled = true;
+            btnText.classList.add('d-none');
+            btnSpinner.classList.remove('d-none');
+
+            const email = document.getElementById('emailAddress').value.trim();
+            const password = document.getElementById('password').value;
+            const role = document.querySelector('input[name="userRole"]:checked').value;
+
+            try {
+                if (isLoginMode) {
+                    // === LOGIN LOGIC ===
+                    const userCredential = await signInWithEmailAndPassword(auth, email, password);
+                    
+                    // Fetch actual role from the database to ensure correct routing
+                    const userDocRef = doc(db, "users", userCredential.user.uid);
+                    const userDoc = await getDoc(userDocRef);
+                    
+                    if (userDoc.exists()) {
+                        const actualRole = userDoc.data().role;
+                        handleSuccess(actualRole);
+                    } else {
+                        handleSuccess(role); // Fallback
+                    }
+                    
+                } else {
+                    // === SIGNUP LOGIC ===
+                    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                    const user = userCredential.user;
+
+                    // Gather extra profile data to save in Firestore
+                    const profileData = {
+                        uid: user.uid,
+                        email: email,
+                        role: role,
+                        firstName: document.getElementById('firstName').value.trim(),
+                        lastName: document.getElementById('lastName').value.trim(),
+                        createdAt: new Date().toISOString()
+                    };
+
+                    if (role === 'farmer') {
+                        profileData.farmAddress = document.getElementById('farmAddress').value.trim();
+                        profileData.farmSize = document.getElementById('farmSize').value;
+                    } else if (role === 'buyer') {
+                        profileData.businessName = document.getElementById('businessName').value.trim();
+                        profileData.businessType = document.getElementById('businessType').value;
+                    }
+
+                    // Save to 'users' collection in Firestore
+                    await setDoc(doc(db, "users", user.uid), profileData);
+                    
+                    handleSuccess(role);
+                }
+            } catch (error) {
+                // === FAILURE LOGIC (Keeps user on page) ===
+                console.error("Auth Error:", error);
+                mainSubmitBtn.disabled = false;
+                btnSpinner.classList.add('d-none');
+                btnText.classList.remove('d-none');
+                
+                // Provide a clean error message
+                authErrorMessage.innerText = "Invalid email or password. Please try again.";
+                authErrorMessage.classList.remove('d-none');
+            }
+        });
+
+        // Helper function for successful auth and redirect
+        function handleSuccess(role) {
+            btnSpinner.classList.add('d-none');
+            btnText.classList.remove('d-none');
+            btnText.innerHTML = '<i class="bi bi-check-circle-fill me-2"></i> Success!';
+            mainSubmitBtn.classList.remove('btn-success');
+            mainSubmitBtn.classList.add('btn-primary'); 
+
+            // Redirect correctly based on their role
+            setTimeout(() => {
+                if (role === 'buyer') {
+                    window.location.href = "buyer_dashboard.html";
+                } else if (role === 'farmer') {
+                    window.location.href = "seller_dashboard.html"; // <--- CORRECTED: Now routes to seller_dashboard.html
+                }
+            }, 800);
+        }
+    </script>
+</body>
+</html>

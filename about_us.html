@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Farm-to-Market Platform</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* Professional UI Configuration */
+        html {
+            scroll-behavior: smooth;
+        }
+        body { 
+            overflow-x: hidden; 
+            font-family: 'Segoe UI', Roboto, -apple-system, sans-serif;
+            color: #333;
+            /* Global Background Image */
+            background: linear-gradient(rgba(248, 249, 250, 0.92), rgba(248, 249, 250, 0.92)), 
+                        url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1920&q=80');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        } 
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 65vh;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+        
+        /* Section Titles */
+        .section-title {
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 50px;
+            text-transform: capitalize;
+        }
+        .section-title::after {
+            content: '';
+            width: 50%;
+            height: 4px;
+            background: #28a745;
+            position: absolute;
+            bottom: -12px;
+            left: 25%;
+            border-radius: 2px;
+        }
+
+        /* Full-Width Vision Banner */
+        .vision-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.8)), 
+                        url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Parallax effect */
+            padding: 100px 0;
+            color: white;
+            margin: 60px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Capability Cards */
+        .feature-card {
+            padding: 40px 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(0,0,0,0.05) !important;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: #ffffff; 
+            height: 100%;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08) !important;
+            border-color: #28a745 !important;
+        }
+        .feature-icon {
+            font-size: 3.5rem;
+            color: #28a745;
+            margin-bottom: 1.5rem;
+        }
+
+        /* LITE BLACK MORPHISM (Dark Glassmorphism) */
+        .glass-card-dark {
+            background: rgba(25, 25, 25, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px 20px;
+            color: #ffffff;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 100%;
+        }
+        .glass-card-dark:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 45px 0 rgba(0, 0, 0, 0.5);
+            border-color: rgba(40, 167, 69, 0.6); 
+        }
+        
+        .team-img {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: 0.4s ease;
+        }
+        .glass-card-dark:hover .team-img {
+            transform: scale(1.08) rotate(3deg);
+            border-color: #28a745;
+        }
+        
+        .team-quality {
+            font-size: 0.9rem;
+            color: #b0b0b0;
+            line-height: 1.6;
+            margin-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 15px;
+        }
+
+        /* --- NEW: Superpower Icon Hover Effects --- */
+        .superpower-icon {
+            display: inline-block; /* Required for transforms on inline elements */
+            transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55), text-shadow 0.4s ease;
+        }
+        
+        .glass-card-dark:hover .superpower-icon {
+            transform: rotate(360deg) scale(1.3);
+            text-shadow: 0 0 15px rgba(255, 193, 7, 0.9), 0 0 30px rgba(255, 193, 7, 0.7);
+        }
+
+        /* Custom Modal Styling */
+        .modal-content {
+            border-radius: 25px;
+            border: none;
+            background-color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-section text-center">
+        <div class="container" data-aos="zoom-out" data-aos-duration="1200">
+            <h1 class="display-2 fw-bold">Bridging Farm and Table</h1>
+            <p class="fs-4 opacity-75">A unified marketplace connecting dedicated local producers directly with quality-conscious buyers.</p>
+        </div>
+    </header>
+
+    <section class="vision-section text-center">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8" data-aos="fade-up">
+                    <h2 class="section-title text-white">Our Shared Vision</h2>
+                    <p class="lead fw-bold mb-4">We are rebuilding the agricultural supply chain to be fair, transparent, and efficient for everyone involved.</p>
+                    <p class="fs-5 opacity-75 mb-5">
+                        By removing unnecessary middlemen, we ensure <strong class="text-success">farmers earn what they deserve</strong> for their hard work, while <strong class="text-success">buyers receive peak-freshness produce</strong> at honest prices. It’s a complete ecosystem built on mutual trust and cutting-edge technology.
+                    </p>
+                    <button class="btn btn-success btn-lg shadow-lg px-5" data-bs-toggle="modal" data-bs-target="#manifestoModal" style="border-radius: 50px;">
+                        Read Our Ecosystem Promise
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container text-center">
+            <div class="row g-4 mt-2 px-lg-4">
+                <div class="col-md-3" data-aos="flip-left" data-aos-delay="100">
+                    <div class="feature-card shadow-sm">
+                        <i class="fas fa-store feature-icon"></i>
+                        <h5 class="fw-bold">Direct Trading</h5>
+                        <p class="text-muted small">Farmers list crops directly; buyers source straight from the root. Zero wholesale bottlenecks.</p>
+                    </div>
+                </div>
+                <div class="col-md-3" data-aos="flip-left" data-aos-delay="200">
+                    <div class="feature-card shadow-sm">
+                        <i class="fas fa-scale-balanced feature-icon"></i>
+                        <h5 class="fw-bold">Fair Pricing</h5>
+                        <p class="text-muted small">Transparent negotiation tools ensure fair profit margins for sellers and true value for buyers.</p>
+                    </div>
+                </div>
+                <div class="col-md-3" data-aos="flip-left" data-aos-delay="300">
+                    <div class="feature-card shadow-sm">
+                        <i class="fas fa-route feature-icon"></i>
+                        <h5 class="fw-bold">Seamless Logistics</h5>
+                        <p class="text-muted small">End-to-end route coordination takes the stress off the farmer and guarantees speed for the buyer.</p>
+                    </div>
+                </div>
+                <div class="col-md-3" data-aos="flip-left" data-aos-delay="400">
+                    <div class="feature-card shadow-sm">
+                        <i class="fas fa-shield-halved feature-icon"></i>
+                        <h5 class="fw-bold">Secure Escrow</h5>
+                        <p class="text-muted small">Buyer funds are held safely until delivery, guaranteeing secure payouts for every harvest.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 my-5">
+        <div class="container text-center">
+            <h2 class="section-title" data-aos="fade-up">Meet the Creators</h2>
+            <p class="text-muted mb-5" data-aos="fade-up" data-aos-delay="100">The minds behind the marketplace.</p>
+            
+            <div class="row g-4 justify-content-center">
+                
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="glass-card-dark">
+                        <img src="https://i.pravatar.cc/300?img=11" class="rounded-circle team-img mb-4" alt="Hitesh">
+                        <h4 class="fw-bold mb-1">Hitesh</h4>
+                        <p class="text-success fw-bold text-uppercase small mb-2">Platform Architect</p>
+                        <p class="team-quality">
+                            <i class="fas fa-bolt text-warning mb-3 d-block fs-2 superpower-icon"></i>
+                            <strong>Superpower:</strong> Can debug complex routing algorithms while blindfolded. Master of turning espresso into flawless backend infrastructure.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="glass-card-dark">
+                        <img src="https://i.pravatar.cc/300?img=12" class="rounded-circle team-img mb-4" alt="Harsh">
+                        <h4 class="fw-bold mb-1">Harsh</h4>
+                        <p class="text-success fw-bold text-uppercase small mb-2">UI/UX Visionary</p>
+                        <p class="team-quality">
+                            <i class="fas fa-eye text-warning mb-3 d-block fs-2 superpower-icon"></i>
+                            <strong>Superpower:</strong> Has an unnatural ability to guess the exact hex code of any color just by looking at it. Crafts pixels that actually make users smile.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="glass-card-dark">
+                        <img src="https://i.pravatar.cc/300?img=33" class="rounded-circle team-img mb-4" alt="Shivansh">
+                        <h4 class="fw-bold mb-1">Shivansh</h4>
+                        <p class="text-success fw-bold text-uppercase small mb-2">Logistics Strategist</p>
+                        <p class="team-quality">
+                            <i class="fas fa-map-location-dot text-warning mb-3 d-block fs-2 superpower-icon"></i>
+                            <strong>Superpower:</strong> Has memorized the entire regional highway map. Calculates optimal delivery routes faster than our own GPS API.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="glass-card-dark">
+                        <img src="https://i.pravatar.cc/300?img=14" class="rounded-circle team-img mb-4" alt="Aman">
+                        <h4 class="fw-bold mb-1">Aman</h4>
+                        <p class="text-success fw-bold text-uppercase small mb-2">Security & Escrow Lead</p>
+                        <p class="team-quality">
+                            <i class="fas fa-lock text-warning mb-3 d-block fs-2 superpower-icon"></i>
+                            <strong>Superpower:</strong> Sleeps with a ledger under his pillow. Breathes encryption algorithms to ensure every single transaction is bulletproof.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div class="modal fade" id="manifestoModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content shadow-lg">
+                <div class="modal-header border-0 pb-0 px-4 pt-4">
+                    <h3 class="fw-bold text-success">Our Ecosystem Promise</h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 p-md-5">
+                    <h4 class="fw-bold mb-3">A Win-Win for the Whole Supply Chain</h4>
+                    <p class="text-muted">A healthy food system requires both thriving producers and satisfied consumers. We built this platform to serve both sides of the coin equally.</p>
+                    <div class="row g-4 mt-2">
+                        <div class="col-md-6">
+                            <h5><i class="fas fa-tractor text-success me-2"></i> For Our Farmers</h5>
+                            <p class="small text-muted">You gain instant access to wider markets, complete control over your pricing, and guaranteed payments for your hard work.</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h5><i class="fas fa-basket-shopping text-success me-2"></i> For Our Buyers</h5>
+                            <p class="small text-muted">You get unprecedented transparency, exact traceability, and the freshest produce possible by skipping the wholesale warehouse.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-success w-100 py-3 fw-bold" data-bs-dismiss="modal" style="border-radius: 15px;">Close & Explore the Market</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white py-5 mt-5">
+        <div class="container text-center">
+            <p class="opacity-75 mb-4">Empowering Agriculture & Fostering Community Connections</p>
+            <div class="mb-4">
+                <a href="#" class="text-white me-3 fs-5"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-white me-3 fs-5"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="text-white fs-5"><i class="fab fa-github"></i></a>
+            </div>
+            <hr class="w-25 mx-auto border-secondary opacity-25">
+            <p class="small mb-0 mt-3">&copy; 2026 Farm-to-Market Marketplace | Built with Integrity</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: false, 
+            mirror: true, 
+            offset: 100,
+        });
+    </script>
+</body>
+</html>
